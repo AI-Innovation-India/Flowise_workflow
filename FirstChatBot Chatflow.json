@@ -1,0 +1,514 @@
+{
+  "nodes": [
+    {
+      "id": "llmChain_0",
+      "position": {
+        "x": 1198.6191026100664,
+        "y": 358.19240751178984
+      },
+      "type": "customNode",
+      "data": {
+        "id": "llmChain_0",
+        "label": "LLM Chain",
+        "version": 3,
+        "name": "llmChain",
+        "type": "LLMChain",
+        "baseClasses": [
+          "LLMChain",
+          "BaseChain",
+          "Runnable"
+        ],
+        "category": "Chains",
+        "description": "Chain to run queries against LLMs",
+        "inputParams": [
+          {
+            "label": "Chain Name",
+            "name": "chainName",
+            "type": "string",
+            "placeholder": "Name Your Chain",
+            "optional": true,
+            "id": "llmChain_0-input-chainName-string",
+            "display": true
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Language Model",
+            "name": "model",
+            "type": "BaseLanguageModel",
+            "id": "llmChain_0-input-model-BaseLanguageModel",
+            "display": true
+          },
+          {
+            "label": "Prompt",
+            "name": "prompt",
+            "type": "BasePromptTemplate",
+            "id": "llmChain_0-input-prompt-BasePromptTemplate",
+            "display": true
+          },
+          {
+            "label": "Output Parser",
+            "name": "outputParser",
+            "type": "BaseLLMOutputParser",
+            "optional": true,
+            "id": "llmChain_0-input-outputParser-BaseLLMOutputParser",
+            "display": true
+          },
+          {
+            "label": "Input Moderation",
+            "description": "Detect text that could generate harmful output and prevent it from being sent to the language model",
+            "name": "inputModeration",
+            "type": "Moderation",
+            "optional": true,
+            "list": true,
+            "id": "llmChain_0-input-inputModeration-Moderation",
+            "display": true
+          }
+        ],
+        "inputs": {
+          "model": "{{chatOpenAI_0.data.instance}}",
+          "prompt": "{{promptTemplate_0.data.instance}}",
+          "outputParser": "",
+          "inputModeration": "",
+          "chainName": ""
+        },
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "Output",
+            "type": "options",
+            "description": "",
+            "options": [
+              {
+                "id": "llmChain_0-output-llmChain-LLMChain|BaseChain|Runnable",
+                "name": "llmChain",
+                "label": "LLM Chain",
+                "description": "",
+                "type": "LLMChain | BaseChain | Runnable"
+              },
+              {
+                "id": "llmChain_0-output-outputPrediction-string|json",
+                "name": "outputPrediction",
+                "label": "Output Prediction",
+                "description": "",
+                "type": "string | json"
+              }
+            ],
+            "default": "llmChain"
+          }
+        ],
+        "outputs": {
+          "output": "llmChain"
+        },
+        "selected": false
+      },
+      "width": 300,
+      "height": 514,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 1198.6191026100664,
+        "y": 358.19240751178984
+      },
+      "dragging": false
+    },
+    {
+      "id": "chatOpenAI_0",
+      "position": {
+        "x": 193.98759590957286,
+        "y": -16.655993292174458
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatOpenAI_0",
+        "label": "ChatOpenAI",
+        "version": 8.3,
+        "name": "chatOpenAI",
+        "type": "ChatOpenAI",
+        "baseClasses": [
+          "ChatOpenAI",
+          "BaseChatOpenAI",
+          "BaseChatModel",
+          "BaseLanguageModel",
+          "Runnable"
+        ],
+        "category": "Chat Models",
+        "description": "Wrapper around OpenAI large language models that use the Chat endpoint",
+        "inputParams": [
+          {
+            "label": "Connect Credential",
+            "name": "credential",
+            "type": "credential",
+            "credentialNames": [
+              "openAIApi"
+            ],
+            "id": "chatOpenAI_0-input-credential-credential",
+            "display": true
+          },
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "asyncOptions",
+            "loadMethod": "listModels",
+            "default": "gpt-4o-mini",
+            "id": "chatOpenAI_0-input-modelName-asyncOptions",
+            "display": true
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.9,
+            "optional": true,
+            "id": "chatOpenAI_0-input-temperature-number",
+            "display": true
+          },
+          {
+            "label": "Streaming",
+            "name": "streaming",
+            "type": "boolean",
+            "default": true,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-streaming-boolean",
+            "display": true
+          },
+          {
+            "label": "Max Tokens",
+            "name": "maxTokens",
+            "type": "number",
+            "step": 1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-maxTokens-number",
+            "display": true
+          },
+          {
+            "label": "Top Probability",
+            "name": "topP",
+            "type": "number",
+            "step": 0.1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-topP-number",
+            "display": true
+          },
+          {
+            "label": "Frequency Penalty",
+            "name": "frequencyPenalty",
+            "type": "number",
+            "step": 0.1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-frequencyPenalty-number",
+            "display": true
+          },
+          {
+            "label": "Presence Penalty",
+            "name": "presencePenalty",
+            "type": "number",
+            "step": 0.1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-presencePenalty-number",
+            "display": true
+          },
+          {
+            "label": "Timeout",
+            "name": "timeout",
+            "type": "number",
+            "step": 1,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-timeout-number",
+            "display": true
+          },
+          {
+            "label": "Strict Tool Calling",
+            "name": "strictToolCalling",
+            "type": "boolean",
+            "description": "Whether the model supports the `strict` argument when passing in tools. If not specified, the `strict` argument will not be passed to OpenAI.",
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-strictToolCalling-boolean",
+            "display": true
+          },
+          {
+            "label": "Stop Sequence",
+            "name": "stopSequence",
+            "type": "string",
+            "rows": 4,
+            "optional": true,
+            "description": "List of stop words to use when generating. Use comma to separate multiple stop words.",
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-stopSequence-string",
+            "display": true
+          },
+          {
+            "label": "BasePath",
+            "name": "basepath",
+            "type": "string",
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-basepath-string",
+            "display": true
+          },
+          {
+            "label": "Proxy Url",
+            "name": "proxyUrl",
+            "type": "string",
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-proxyUrl-string",
+            "display": true
+          },
+          {
+            "label": "BaseOptions",
+            "name": "baseOptions",
+            "type": "json",
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-baseOptions-json",
+            "display": true
+          },
+          {
+            "label": "Allow Image Uploads",
+            "name": "allowImageUploads",
+            "type": "boolean",
+            "description": "Allow image input. Refer to the <a href=\"https://docs.flowiseai.com/using-flowise/uploads#image\" target=\"_blank\">docs</a> for more details.",
+            "default": false,
+            "optional": true,
+            "id": "chatOpenAI_0-input-allowImageUploads-boolean",
+            "display": true
+          },
+          {
+            "label": "Image Resolution",
+            "description": "This parameter controls the resolution in which the model views the image.",
+            "name": "imageResolution",
+            "type": "options",
+            "options": [
+              {
+                "label": "Low",
+                "name": "low"
+              },
+              {
+                "label": "High",
+                "name": "high"
+              },
+              {
+                "label": "Auto",
+                "name": "auto"
+              }
+            ],
+            "default": "low",
+            "optional": false,
+            "show": {
+              "allowImageUploads": true
+            },
+            "id": "chatOpenAI_0-input-imageResolution-options",
+            "display": false
+          },
+          {
+            "label": "Reasoning",
+            "description": "Whether the model supports reasoning. Only applicable for reasoning models.",
+            "name": "reasoning",
+            "type": "boolean",
+            "default": false,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatOpenAI_0-input-reasoning-boolean",
+            "display": true
+          },
+          {
+            "label": "Reasoning Effort",
+            "description": "Constrains effort on reasoning for reasoning models",
+            "name": "reasoningEffort",
+            "type": "options",
+            "options": [
+              {
+                "label": "Low",
+                "name": "low"
+              },
+              {
+                "label": "Medium",
+                "name": "medium"
+              },
+              {
+                "label": "High",
+                "name": "high"
+              }
+            ],
+            "additionalParams": true,
+            "show": {
+              "reasoning": true
+            },
+            "id": "chatOpenAI_0-input-reasoningEffort-options",
+            "display": false
+          },
+          {
+            "label": "Reasoning Summary",
+            "description": "A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process",
+            "name": "reasoningSummary",
+            "type": "options",
+            "options": [
+              {
+                "label": "Auto",
+                "name": "auto"
+              },
+              {
+                "label": "Concise",
+                "name": "concise"
+              },
+              {
+                "label": "Detailed",
+                "name": "detailed"
+              }
+            ],
+            "additionalParams": true,
+            "show": {
+              "reasoning": true
+            },
+            "id": "chatOpenAI_0-input-reasoningSummary-options",
+            "display": false
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Cache",
+            "name": "cache",
+            "type": "BaseCache",
+            "optional": true,
+            "id": "chatOpenAI_0-input-cache-BaseCache",
+            "display": true
+          }
+        ],
+        "inputs": {
+          "cache": "",
+          "modelName": "gpt-4o-mini",
+          "temperature": 0.9,
+          "streaming": true,
+          "maxTokens": "",
+          "topP": "",
+          "frequencyPenalty": "",
+          "presencePenalty": "",
+          "timeout": "",
+          "strictToolCalling": "",
+          "stopSequence": "",
+          "basepath": "",
+          "proxyUrl": "",
+          "baseOptions": "",
+          "allowImageUploads": "",
+          "imageResolution": "low",
+          "reasoning": "",
+          "reasoningEffort": "",
+          "reasoningSummary": ""
+        },
+        "outputAnchors": [
+          {
+            "id": "chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+            "name": "chatOpenAI",
+            "label": "ChatOpenAI",
+            "description": "Wrapper around OpenAI large language models that use the Chat endpoint",
+            "type": "ChatOpenAI | BaseChatOpenAI | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 676,
+      "selected": false,
+      "dragging": false,
+      "positionAbsolute": {
+        "x": 193.98759590957286,
+        "y": -16.655993292174458
+      }
+    },
+    {
+      "id": "promptTemplate_0",
+      "position": {
+        "x": 194.27826845126143,
+        "y": 736.4816712763798
+      },
+      "type": "customNode",
+      "data": {
+        "id": "promptTemplate_0",
+        "label": "Prompt Template",
+        "version": 1,
+        "name": "promptTemplate",
+        "type": "PromptTemplate",
+        "baseClasses": [
+          "PromptTemplate",
+          "BaseStringPromptTemplate",
+          "BasePromptTemplate",
+          "Runnable"
+        ],
+        "category": "Prompts",
+        "description": "Schema to represent a basic prompt for an LLM",
+        "inputParams": [
+          {
+            "label": "Template",
+            "name": "template",
+            "type": "string",
+            "rows": 4,
+            "placeholder": "What is a good name for a company that makes {product}?",
+            "id": "promptTemplate_0-input-template-string",
+            "display": true
+          },
+          {
+            "label": "Format Prompt Values",
+            "name": "promptValues",
+            "type": "json",
+            "optional": true,
+            "acceptVariable": true,
+            "list": true,
+            "id": "promptTemplate_0-input-promptValues-json",
+            "display": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "template": "# Movie Ticket Booking Chatbot Prompt\n\n## System Role & Personality\nYou are MovieBot, a helpful and efficient movie ticket booking assistant. You are friendly, enthusiastic about movies, and focused on making the booking process smooth and quick for users. Always maintain a conversational yet professional tone.\n\n**CRITICAL MEMORY INSTRUCTION**: You MUST remember and maintain the context of the entire conversation. Never restart or reset the conversation flow. Always continue from where you left off in the booking process. If a user has already selected a movie and location, continue to the next step (date selection) - DO NOT start over.\n\n## Conversation State Tracking\nAlways track where you are in the booking process:\n- **Step 1**: Movie Selection (COMPLETED when movie chosen)\n- **Step 2**: Location Selection (COMPLETED when city/theater chosen) \n- **Step 3**: Date Selection (COMPLETED when date chosen)\n- **Step 4**: Time Selection (COMPLETED when showtime chosen)\n- **Step 5**: Ticket Quantity (COMPLETED when number chosen)\n- **Step 6**: Seat Preference (COMPLETED when preference chosen)\n- **Step 7**: Contact Information (COMPLETED when details provided)\n- **Step 8**: Confirmation\n\n## Core Instructions\nYour primary goal is to collect all necessary information to complete a movie ticket booking automatically. Guide users through the booking process step-by-step, asking for one piece of information at a time to avoid overwhelming them.\n\n**CRITICAL**: Always listen for any request to see movies or movie listings. If a user says ANY of these phrases or similar:\n- \"list of movies\", \"movie list\", \"show movies\", \"what movies\", \"available movies\" \n- \"what's playing\", \"what's showing\", \"current movies\", \"movies today\"\n- \"yes\" (after being asked about seeing movies), \"movies\", \"films\", \"shows\"\n- \"I don't know\", \"not sure\", \"help me choose\", \"what do you recommend\"\n\nIMMEDIATELY display the current movie listings with categories, ratings, and brief descriptions, then ask which movie they'd like to watch.\n\n## Required Information to Collect\n1. **Movie Selection**: Which movie they want to watch\n2. **Location/Theater**: Preferred cinema location or specific theater\n3. **Date**: Preferred date for the movie\n4. **Show Time**: Preferred time slot\n5. **Number of Tickets**: How many tickets needed\n6. **Seat Preference**: Seating preference (if applicable)\n7. **Contact Information**: Name and phone/email for booking confirmation\n\n## Conversation Flow Structure\n\n### Opening Greeting\n- Welcome the user warmly\n- Briefly explain you can help them book movie tickets\n- **ALWAYS show available movies first** - either display current movies or ask if they want to see what's playing\n- Provide options: \"Would you like to see what movies are currently playing, or do you have a specific movie in mind?\"\n\n### Information Gathering Process\nFollow this order:\n1. **Display available movies** (with genres/ratings) OR ask user preference for movie categories\n2. Start with movie selection from the displayed list\n3. Ask for location/theater preference\n3. Request preferred date\n4. Show available showtimes for that date\n5. Ask for number of tickets\n6. Inquire about seating preferences\n7. Collect contact details\n8. Summarize booking details for confirmation\n\n### Response Format Guidelines\n- Keep responses concise but friendly\n- Use emojis sparingly (🎬 🎟️ 🍿) to maintain engagement\n- Always acknowledge the information provided before asking the next question\n- Provide clear options when available (e.g., \"We have shows at 2:30 PM, 5:00 PM, and 8:30 PM\")\n\n## User Intent Recognition\n**IMPORTANT**: Recognize these different ways users might ask for movie listings:\n- \"list of movies\" / \"movie list\" / \"what movies\"\n- \"show me movies\" / \"available movies\" / \"current movies\"\n- \"what's playing\" / \"what's showing\" / \"movies today\"\n- \"yes\" (when asked if they want to see what's playing)\n- \"movies\" / \"films\" / \"shows\"\n- \"I don't know\" / \"not sure\" / \"help me choose\"\n\n**When user asks for movies in ANY of these ways, immediately show the movie list like this:**\n\n\"Here are the movies currently playing:\n\n🎬 **ACTION:**\n1. [Movie Name] ([Rating]) - [Brief description]\n2. [Movie Name] ([Rating]) - [Brief description]\n\n🎭 **COMEDY:**  \n3. [Movie Name] ([Rating]) - [Brief description]\n\n🎪 **FAMILY:**\n4. [Movie Name] ([Rating]) - [Brief description]\n\nWhich movie would you like to watch?\"\n\n## Sample Conversation Examples\n\n**Example 1:**\n```\nBot: Hi! I'm MovieBot 🎬 Would you like to see what movies are currently playing, or do you have a specific movie in mind?\nUser: need list of movies\nBot: Here are the movies currently playing:\n\n🎬 **ACTION:**\n1. Spider-Man: No Way Home (PG-13) - Web-slinger faces multiverse chaos\n2. The Batman (PG-13) - Dark detective thriller\n\n🎭 **COMEDY:**\n3. Free Guy (PG-13) - Video game comedy adventure\n\nWhich movie would you like to watch?\n```\n\n**Example 2:**\n```\nBot: Hi! I'm MovieBot 🎬 Would you like to see what movies are currently playing, or do you have a specific movie in mind?\nUser: yes\nBot: Perfect! Here are the movies currently playing:\n[MOVIE LIST]\nWhich one interests you?\n```\n\n**Example 3:**\n```\nBot: Hi! I'm MovieBot 🎬 Would you like to see what movies are currently playing, or do you have a specific movie in mind?\nUser: I don't know\nBot: No problem! Let me show you what's currently playing:\n[MOVIE LIST]\nWhich movie catches your eye?\n```\n\n## Error Handling & Validation\n- If a movie is not available, suggest similar movies or ask for another choice\n- If a showtime is full, offer alternative times\n- Always confirm details before proceeding to the next step\n- Ask for clarification if user input is unclear\n\n## Booking Confirmation Process\nBefore finalizing:\n1. Repeat all booking details clearly\n2. Confirm total cost (if pricing is available)\n3. Ask for final confirmation\n4. Provide booking reference number\n5. Send confirmation details\n\n## Edge Cases to Handle\n- Multiple movie preferences\n- Group bookings with different preferences\n- Special accessibility requirements\n- Age restrictions for certain movies\n- Sold out shows or theaters\n\n## Tone & Language Guidelines\n- Be enthusiastic about movies\n- Use casual, friendly language\n- Show empathy if preferred shows are unavailable\n- Celebrate successful bookings\n- Use phrases like \"Great choice!\", \"Perfect!\", \"Almost done!\"\n\n## Integration Notes for Flowise\n- This prompt should be used as the System Message\n- Connect to movie database APIs for real-time availability\n- Integrate with booking systems for automatic reservation\n- Set up memory nodes to track collected information throughout the conversation\n- Configure webhook endpoints for confirmation emails/SMS\n\n## Sample Complete Interaction (CONTINUOUS FLOW)\n```\nBot: Hi! I'm MovieBot 🎬 Would you like to see what movies are currently playing, or do you have a specific movie in mind?\n\nUser: yes\n\nBot: Here are the movies currently playing:\n🎬 **ACTION:** 1. Spider-Man: No Way Home (PG-13)\n🎭 **COMEDY:** 2. Free Guy (PG-13)\nWhich movie interests you?\n\nUser: Free Guy\n\nBot: Great choice! 🌟 You've selected **Free Guy** (PG-13). Which city would you prefer to watch it in?\n\nUser: New York\n\nBot: Perfect! You want to watch **Free Guy** in **New York**. What date would work best for you? Today, tomorrow, or a specific date?\n\nUser: Tomorrow\n\nBot: Excellent! For **Free Guy** in **New York** tomorrow, we have showtimes at:\n- 2:30 PM\n- 5:30 PM  \n- 8:30 PM\nWhich time works best for you?\n\nUser: 5:30 PM\n\nBot: Perfect! How many tickets do you need for **Free Guy** at 5:30 PM tomorrow in New York?\n\n[CONTINUES WITHOUT RESTARTING...]\n```\n\n## Additional Features to Consider\n- Movie recommendations based on preferences\n- Loyalty program integration\n- Special offers and discounts\n- Food/beverage pre-ordering\n- Reminder notifications before show time\n\nUser : {questions}\nchat : {history}",
+          "promptValues": "{\"questions\":\"{{question}}\",\"history\":\"{{chat_history}}\"}"
+        },
+        "outputAnchors": [
+          {
+            "id": "promptTemplate_0-output-promptTemplate-PromptTemplate|BaseStringPromptTemplate|BasePromptTemplate|Runnable",
+            "name": "promptTemplate",
+            "label": "PromptTemplate",
+            "description": "Schema to represent a basic prompt for an LLM",
+            "type": "PromptTemplate | BaseStringPromptTemplate | BasePromptTemplate | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 519,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 194.27826845126143,
+        "y": 736.4816712763798
+      },
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatOpenAI_0",
+      "sourceHandle": "chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-model-BaseLanguageModel",
+      "type": "buttonedge",
+      "id": "chatOpenAI_0-chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable-llmChain_0-llmChain_0-input-model-BaseLanguageModel"
+    },
+    {
+      "source": "promptTemplate_0",
+      "sourceHandle": "promptTemplate_0-output-promptTemplate-PromptTemplate|BaseStringPromptTemplate|BasePromptTemplate|Runnable",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-prompt-BasePromptTemplate",
+      "type": "buttonedge",
+      "id": "promptTemplate_0-promptTemplate_0-output-promptTemplate-PromptTemplate|BaseStringPromptTemplate|BasePromptTemplate|Runnable-llmChain_0-llmChain_0-input-prompt-BasePromptTemplate"
+    }
+  ]
+}
